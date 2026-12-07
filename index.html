@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GETAWAY AIR – 기분만 떠나는 항공권 예약</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f1f8;--surface:#fff;--ink:#0f2a47;--muted:#5d7288;--line:#cfdbe7;--accent:#ff6b2c;--accent-ink:#fff;--sel:#0f2a47;--sel-ink:#fff;--taken:#dfe7ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1826;--surface:#122438;--ink:#e8f0f8;--muted:#8fa5ba;--line:#24394f;--accent:#ff7d45;--accent-ink:#1a0c04;--sel:#e8f0f8;--sel-ink:#0b1826;--taken:#1b2d41}}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.55;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.02em}
+.steps{font-size:13px;color:var(--muted)}
+.pg{height:4px;background:var(--line);border-radius:4px;margin-bottom:22px;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--accent);transition:width .3s}
+h1{font-size:28px;line-height:1.25;letter-spacing:-.03em;margin:0 0 8px;font-weight:900}
+h3{font-size:16px;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+select,input[type=text],input[type=date],input[type=email],input[type=tel]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.full{margin-bottom:14px}
+.pbtn{width:100%;font:inherit;font-size:16px;color:var(--ink);background-color:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 40px 12px 12px;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
+.pr b{font-size:16px}.pr small{display:block;color:var(--muted);font-size:12px}
+.st{display:flex;align-items:center;gap:14px}
+.st span{min-width:20px;text-align:center;font-weight:700;font-size:18px}
+.st button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.st button:hover{border-color:var(--accent)}
+input:disabled{opacity:.45}
+.lk{color:var(--accent);text-decoration:underline;font-weight:500}
+.rt{width:100%;border-collapse:collapse;font-size:13px}
+.rt th,.rt td{padding:8px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.rt th{color:var(--muted);font-weight:500}
+.rb{max-height:56vh;overflow:auto;text-align:left;margin:10px 0 14px}
+.rb ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:15px;cursor:pointer;margin-top:6px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer}
+.chip.on{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.al{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;cursor:pointer}
+.al:hover,.flight:hover{border-color:var(--accent)}
+.logo-c{flex:none;width:46px;height:46px;border-radius:12px;color:#fff;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
+.al-i{flex:1}.al-i b{font-size:17px}.al-i small{display:block;color:var(--muted);font-size:13px}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tg span{font-size:12px;background:var(--bg);border-radius:6px;padding:2px 8px;color:var(--muted)}
+.al-p{text-align:right;font-weight:900}.al-p small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.flight{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;cursor:pointer}
+.fl-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:10px}
+.fl-main{display:flex;align-items:center;gap:10px}
+.fl-main b{font-size:24px;letter-spacing:-.02em}
+.fl-main sup{font-size:11px;color:var(--accent)}
+.fl-line{flex:1;border-top:2px dashed var(--line);position:relative;text-align:center;font-size:12px;color:var(--muted)}
+.fl-line span{background:var(--surface);padding:0 6px;position:relative;top:-11px}
+.fl-bot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13px;color:var(--muted)}
+.price{font-weight:900;font-size:19px;color:var(--ink)}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.opt:first-of-type{border-top:0}
+.opt input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.opt small{display:block;color:var(--muted)}
+.opt .pp{margin-left:auto;font-weight:700;white-space:nowrap}
+.ln{display:flex;justify-content:space-between;padding:5px 0;font-size:15px}
+.ln.t{border-top:2px solid var(--ink);margin-top:8px;padding-top:12px;font-size:20px;font-weight:900}
+.ln span:first-child{color:var(--muted)}.ln.t span:first-child{color:var(--ink)}
+.seats{display:grid;grid-template-columns:repeat(3,1fr) 22px repeat(3,1fr);gap:8px;margin:14px 0;justify-items:center}
+.seat{width:100%;max-width:52px;aspect-ratio:1;border-radius:9px 9px 5px 5px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.seat.pre{border-color:var(--accent)}
+.seat.taken{background:var(--taken);color:var(--muted);cursor:not-allowed;text-decoration:line-through}
+.seat.sel{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.legend{font-size:13px;color:var(--muted)}
+.lg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lg span{display:flex;align-items:center;gap:6px}
+.lg i{display:inline-block;width:18px;height:18px;border-radius:5px 5px 3px 3px;border:1px solid var(--line);background:var(--bg)}
+.lg i.pre{border-color:var(--accent)}
+.lg i.tk{background:var(--taken)}
+.lg i.sl{background:var(--sel);border-color:var(--sel)}
+.ticket{background:var(--surface);border-radius:18px;border:1px solid var(--line);overflow:hidden;box-shadow:0 10px 30px rgba(15,42,71,.15)}
+.t-head{background:var(--sel);color:var(--sel-ink);padding:14px 18px;display:flex;justify-content:space-between;font-weight:700}
+.t-body{padding:20px 18px}
+.t-route{display:flex;justify-content:space-between;align-items:center;font-size:44px;font-weight:900;letter-spacing:-.03em}
+.t-route small{display:block;font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.t-grid small{display:block;font-size:12px;color:var(--muted)}
+.t-grid b{font-size:17px}
+.perf{border-top:2px dashed var(--line);margin:0 12px;position:relative}
+.perf::before,.perf::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.perf::before{left:-22px}.perf::after{right:-22px}
+.t-foot{padding:16px 18px;font-size:14px;color:var(--muted)}
+.bars{height:40px;margin-top:12px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px)}
+.dday{text-align:center;padding:22px 18px}
+.dday b{display:block;font-size:56px;font-weight:900;letter-spacing:-.04em;color:var(--accent);line-height:1.1}
+.note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+#ov{position:fixed;inset:0;background:rgba(8,20,34,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+#ov.on{display:flex}
+.modal{background:var(--surface);border-radius:18px;padding:24px 22px 18px;max-width:380px;width:100%;text-align:center;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.modal .em{font-size:40px}
+.modal h2{margin:6px 0 6px;font-size:20px;letter-spacing:-.02em}
+.modal p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.modal input{text-align:center;letter-spacing:.4em;font-size:22px;margin-bottom:12px}
+.spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:8px auto 14px;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.modal,.spin,.pg i{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">✈ GETAWAY AIR</div><div class="steps" id="steps"></div></header>
+  <div class="pg"><i id="pgi"></i></div>
+  <main id="app"></main>
+</div>
+<div id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+
+<script>
+var DEST={
+ tokyo:{c:"도쿄",code:"NRT",em:"🍣",min:140,base:260000,fuel:48000,tax:28000,tip:"편의점 간식 투어부터 시작해 보세요."},
+ osaka:{c:"오사카",code:"KIX",em:"🐙",min:115,base:240000,fuel:46000,tax:28000,tip:"도톤보리 야경은 해 질 무렵이 제일 예뻐요."},
+ bangkok:{c:"방콕",code:"BKK",em:"🥭",min:345,base:380000,fuel:98000,tax:32000,tip:"공항에서 나오자마자 느껴지는 열기가 여행의 시작이에요."},
+ danang:{c:"다낭",code:"DAD",em:"🏖",min:290,base:350000,fuel:78000,tax:30000,tip:"미케비치 일출을 위해 하루쯤은 일찍 일어나 보세요."},
+ paris:{c:"파리",code:"CDG",em:"🥐",min:850,base:1050000,fuel:210000,tax:62000,tip:"첫날은 일정 없이 센강변을 걷는 걸 추천해요."},
+ hawaii:{c:"하와이",code:"HNL",em:"🌺",min:510,base:870000,fuel:160000,tax:54000,tip:"선크림은 공항에서 사기보다 미리 챙기세요."},
+ jeju:{c:"제주",code:"CJU",em:"🍊",min:65,base:70000,fuel:0,tax:4000,tip:"렌터카는 미리 예약해야 원하는 차를 탈 수 있어요."},
+ fukuoka:{c:"후케오카",code:"FUK",em:"🍜",min:100,base:200000,fuel:40000,tax:28000,tip:"포차 거리에서 라멘 한 그릇으로 하루를 마무리해 보세요."},
+ sapporo:{c:"삿포로",code:"CTS",em:"❄️",min:165,base:330000,fuel:62000,tax:28000,tip:"따뜻한 온천과 신선한 해산물이 기다려요."},
+ taipei:{c:"타이베이",code:"TPE",em:"🧋",min:155,base:270000,fuel:52000,tax:28000,tip:"야시장에서 저녁을 때우는 게 정석이에요."},
+ hongkong:{c:"홍콩",code:"HKG",em:"🌃",min:215,base:340000,fuel:70000,tax:30000,tip:"빅토리아 피크의 야경은 해질 무렵부터 보세요."},
+ singapore:{c:"싱가포르",code:"SIN",em:"🦁",min:395,base:480000,fuel:110000,tax:36000,tip:"마리나베이샌즈 일몰 시간에 맞춰 가보세요."},
+ bali:{c:"발리",code:"DPS",em:"🌴",min:435,base:560000,fuel:120000,tax:38000,tip:"여유를 가지고 풀빌라에서 아침을 보내세요."},
+ cebu:{c:"세부",code:"CEB",em:"🐢",min:270,base:330000,fuel:75000,tax:30000,tip:"바다 수영을 위해 수영복은 필수예요."},
+ guam:{c:"괌",code:"GUM",em:"🐠",min:270,base:420000,fuel:80000,tax:36000,tip:"투멘 비치에서 스노쾌링을 해보세요."},
+ sydney:{c:"시드니",code:"SYD",em:"🦘",min:600,base:960000,fuel:170000,tax:52000,tip:"오페라하우스를 바라보며 페리를 타보세요."},
+ london:{c:"런던",code:"LHR",em:"🎡",min:870,base:1150000,fuel:220000,tax:70000,tip:"우산은 필수예요. 그래도 패브에서는 맥주 한 잔이 정답이에요."},
+ rome:{c:"로마",code:"FCO",em:"🍝",min:880,base:1100000,fuel:215000,tax:64000,tip:"트레비 분수대는 이른 아침에 가면 한적해요."},
+ istanbul:{c:"이스탄불",code:"IST",em:"🕌",min:775,base:980000,fuel:200000,tax:60000,tip:"갈라타 다리에서 노을을 보며 터키 차이를 마셔보세요."},
+ newyork:{c:"뉴욕",code:"JFK",em:"🗽",min:835,base:1250000,fuel:230000,tax:68000,tip:"센트럴파크에서 여유로운 산책으로 시작해 보세요."}
+};
+var AL=[
+ {id:"ke",n:"대한항공",k:"풀서비스 항공사",m:1.3,col:"#00256c",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","마일리지 적립"]},
+ {id:"oz",n:"아시아나항공",k:"풀서비스 항공사",m:1.2,col:"#c8102e",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","마일리지 적립"]},
+ {id:"7c",n:"제주항공",k:"저비용 항공사",m:.72,col:"#f26522",bag:0,meal:0,tags:["최저가","위탁수하물 유료","기내식 유료"]},
+ {id:"lj",n:"진에어",k:"저비용 항공사",m:.76,col:"#5f9e1f",bag:0,meal:0,tags:["합리적인 가격","위탁수하물 유료","기내식 유료"]},
+ {id:"tw",n:"티웨이항공",k:"저비용 항공사",m:.8,col:"#d6004c",bag:1,meal:0,tags:["위탁 15kg 포함","기내식 유료"]},
+ {id:"jl",n:"일본항공",k:"풀서비스 항공사",m:1.15,col:"#a11d33",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","일본 전역 연결"]},
+ {id:"nh",n:"ANA",k:"풀서비스 항공사",m:1.15,col:"#2f5fd0",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","일본 전역 연결"]},
+ {id:"cx",n:"캐세이퍼시픽",k:"풀서비스 항공사",m:1.1,col:"#006564",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","홍콩 환승 연결"]},
+ {id:"sq",n:"싱가포르항공",k:"풀서비스 항공사",m:1.2,col:"#c58f00",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","넓은 좌석"]},
+ {id:"tr",n:"스쿠트",k:"저비용 항공사",m:.65,col:"#e5b800",bag:0,meal:0,tags:["최저가","위탁수하물 유료","기내식 유료"]},
+ {id:"br",n:"에바항공",k:"풀서비스 항공사",m:1,col:"#2e8b57",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","타이베이 직항"]},
+ {id:"tg",n:"타이항공",k:"풀서비스 항공사",m:1,col:"#6a2c91",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","방콕 직항"]},
+ {id:"vn",n:"베트남항공",k:"풀서비스 항공사",m:.95,col:"#0a7f8a",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","다낭 직항"]},
+ {id:"af",n:"에어프랑스",k:"풀서비스 항공사",m:1.25,col:"#243a73",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","파리 직항"]},
+ {id:"ba",n:"영국항공",k:"풀서비스 항공사",m:1.3,col:"#7a1f3d",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","런던 직항"]},
+ {id:"az",n:"ITA 항공",k:"풀서비스 항공사",m:1.05,col:"#0b6e4f",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","로마 직항"]},
+ {id:"tk",n:"터키항공",k:"풀서비스 항공사",m:.95,col:"#d12c2c",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","이스탄불 직항"]},
+ {id:"ua",n:"유나이티드항공",k:"풀서비스 항공사",m:1.1,col:"#1a56a4",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","미주 노선"]},
+ {id:"ha",n:"하와이안항공",k:"풀서비스 항공사",m:1.05,col:"#8a2b8f",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","하와이 직항"]},
+ {id:"qf",n:"콴타스항공",k:"풀서비스 항공사",m:1.2,col:"#d9262c",bag:1,meal:1,tags:["기내식 포함","위탁 23kg 포함","시드니 직항"]}
+];
+var TIMES=["06:40","09:15","12:30","15:50","19:20","22:10"];
+var S={to:"tokyo",date:"",ret:"",trip:"rt",n:{a:1,c:0,i:0},cls:"일반석",al:null,fl:null,sort:"price",p:{last:"",first:"",birth:"",email:""},ad:{bag:0,meal:0,ins:0},seats:[],pnr:"",ck:[],step:1};
+function ds(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+S.date=ds(30);S.ret=ds(34);
+var app=document.getElementById("app"),ov=document.getElementById("ov"),modal=document.getElementById("modal");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function won(n){return n.toLocaleString("ko-KR")+"원"}
+function pad(n){return String(n).padStart(2,"0")}
+function addT(t,m){var a=t.split(":"),x=+a[0]*60+ +a[1]+m;return{t:pad((x%1440)/60|0)+":"+pad(x%60),n:x>=1440}}
+function dur(m){return (m/60|0)+"시간 "+(m%60)+"분"}
+function alOf(id){return AL.filter(function(a){return a.id==id})[0]}
+function flights(a){
+  var ai=AL.indexOf(a),D=DEST[S.to],mult=S.cls=="비즈니스석"?2.6:1,out=[];
+  TIMES.forEach(function(t,i){if((i+ai)%3==0)return;
+    var price=Math.round(D.base*a.m*mult*(S.trip=="ow"?.55:1)*(0.9+((i+ai)%4)*0.07)/1000)*1000,ar=addT(t,D.min);
+    out.push({no:a.id.slice(0,2).toUpperCase()+(210+ai*13+i*4),dep:t,arr:ar.t,next:ar.n,price:price,al:a.id});
+  });return out;
+}
+function minPrice(a){return Math.min.apply(null,flights(a).map(function(f){return f.price}))}
+function openModal(o){
+  var h='<div class="em">'+(o.em||"")+'</div>'+(o.spin?'<div class="spin"></div>':'')+'<h2>'+o.title+'</h2><p>'+(o.body||"")+'</p>'+(o.input?'<input type="text" id="otp" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">':'');
+  (o.buttons||[]).forEach(function(b,i){h+='<button class="btn'+(b.ghost?' ghost':'')+'" data-i="'+i+'">'+b.label+'</button>'});
+  modal.innerHTML=h;ov.dataset.lock=(o.spin||o.input)?"1":"";ov.classList.add("on");
+  modal.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){
+    var inp=modal.querySelector("input"),v=inp?inp.value:"";closeModal();var f=o.buttons[btn.dataset.i].fn;if(f)f(v)}});
+  var f=modal.querySelector("input")||modal.querySelector("button");if(f)f.focus();
+}
+function closeModal(){ov.classList.remove("on")}
+function go(n){S.step=n;render();window.scrollTo(0,0)}
+function render(){
+  document.getElementById("steps").textContent=S.step<7?S.step+" / 6 단계":"예약 완료";
+  document.getElementById("pgi").style.width=Math.min(S.step,6)/6*100+"%";
+  [0,sSearch,sAirline,sFlights,sInfo,sSeat,sPay,sDone][S.step]();
+}
+function back(n){var b=document.getElementById("back");if(b)b.onclick=function(){go(n)}}
+
+function sSearch(){
+  var REG=[["국내",["jeju"]],["일본·중화권",["tokyo","osaka","fukuoka","sapporo","taipei","hongkong"]],["동남아",["bangkok","danang","singapore","bali","cebu"]],["괌·하와이·호주",["guam","hawaii","sydney"]],["유럽·미주",["paris","london","rome","istanbul","newyork"]]];
+  var opts=REG.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].map(function(k){return'<option value="'+k+'"'+(k==S.to?' selected':'')+'>'+DEST[k].c+' ('+DEST[k].code+')</option>'}).join("")+'</optgroup>'}).join("");
+  app.innerHTML='<h1>오늘은 어디로<br>떠나볼까요?</h1><p class="sub">연차는 없어도 마음은 이미 공항. 여행 준비를 시작해 볼까요?</p>'+
+  '<div class="card"><div class="tabs"><button type="button" class="chip'+(S.trip=="rt"?' on':'')+'" data-t="rt">왕복</button><button type="button" class="chip'+(S.trip=="ow"?' on':'')+'" data-t="ow">편도</button></div><div class="row"><div><label for="f">출발</label><select id="f"><option>서울 (ICN)</option></select></div>'+
+  '<div><label for="t">도착</label><select id="t">'+opts+'</select></div></div>'+
+  '<div class="row"><div><label for="d">가는 날</label><input type="date" id="d" value="'+S.date+'"></div><div><label for="r">오는 날</label><input type="date" id="r" value="'+S.ret+'"'+(S.trip=="ow"?" disabled":"")+'></div></div>'+
+  '<div class="row"><div><label for="p">인원</label><button type="button" id="p" class="pbtn">'+paxShort()+'</button></div>'+
+  '<div><label for="c">좌석 등급</label><select id="c"><option'+(S.cls=="일반석"?' selected':'')+'>일반석</option><option'+(S.cls=="비즈니스석"?' selected':'')+'>비즈니스석</option></select></div></div>'+
+  '<button class="btn" id="go">항공편 검색</button></div>';
+  document.getElementById("p").onclick=paxModal;app.querySelectorAll("[data-t]").forEach(function(c){c.onclick=function(){S.to=document.getElementById("t").value;S.date=document.getElementById("d").value||S.date;S.cls=document.getElementById("c").value;S.trip=c.dataset.t;render()}});document.getElementById("go").onclick=function(){
+    var d=document.getElementById("d").value,r=document.getElementById("r").value;
+    if(!d||(S.trip=="rt"&&(!r||r<d))){openModal({em:"📅",title:"날짜를 확인해 주세요",body:"오는 날은 가는 날보다 같거나 늦어야 해요.",buttons:[{label:"확인"}]});return}
+    S.al=null;S.to=document.getElementById("t").value;S.date=d;S.ret=r;S.cls=document.getElementById("c").value;
+    openModal({em:"🔍",spin:true,title:"항공편을 찾고 있어요",body:AL.filter(serves).length+"개 항공사의 좌석을 확인하는 중…"});
+    setTimeout(function(){closeModal();go(2)},1500);
+  };
+}
+
+function sAirline(){
+  var D=DEST[S.to];
+  var h='<h1>항공사를 골라보세요</h1><p class="sub">서울 → '+D.c+' · '+tl()+' · '+paxText()+' · '+S.cls+'</p>';
+  h+='<button class="al" data-id=""><div class="logo-c" style="background:var(--sel);color:var(--sel-ink)">전</div><div class="al-i"><b>전체 항공사</b><small>모든 항공편을 한 번에 비교</small></div></button>';
+  AL.forEach(function(a){
+    if(serves(a))h+='<button class="al" data-id="'+a.id+'"><div class="logo-c" style="background:'+a.col+'">'+a.id.slice(0,2).toUpperCase()+'</div><div class="al-i"><b>'+a.n+'</b><small>'+a.k+'</small><div class="tg">'+a.tags.map(function(t){return'<span>'+t+'</span>'}).join("")+'</div></div><div class="al-p"><small>'+tl()+' 1인 최저</small>'+won(minPrice(a))+'</div></button>';
+  });
+  h+='<button class="btn ghost" id="back">조건 다시 설정</button>';
+  app.innerHTML=h;back(1);
+  app.querySelectorAll(".al").forEach(function(b){b.onclick=function(){S.al=b.dataset.id||null;go(3)}});
+}
+
+function sFlights(){
+  var D=DEST[S.to],list=[];
+  AL.forEach(function(a){if(serves(a)&&(!S.al||S.al==a.id))list=list.concat(flights(a))});
+  list.sort(function(x,y){return S.sort=="price"?x.price-y.price:x.dep.localeCompare(y.dep)});
+  var h='<h1>서울 → '+D.c+'</h1><p class="sub">'+S.date+' 출발 · '+(S.trip=="ow"?"편도":S.ret+" 귀국")+' · '+(S.al?alOf(S.al).n:"전체 항공사")+' · '+list.length+'개 항공편</p>'+
+  '<div class="tabs"><button class="chip'+(S.sort=="price"?' on':'')+'" data-s="price">최저가순</button><button class="chip'+(S.sort=="dep"?' on':'')+'" data-s="dep">출발 빠른순</button><button class="chip" id="chg">항공사 변경</button></div>';
+  list.forEach(function(f,i){
+    var a=alOf(f.al);
+    h+='<button class="flight" data-i="'+i+'"><div class="fl-top"><span>'+a.n+' '+f.no+'</span><span>직항 · '+a.k+'</span></div>'+
+    '<div class="fl-main"><b>'+f.dep+'</b><div class="fl-line"><span>'+dur(D.min)+'</span></div><b>'+f.arr+(f.next?'<sup>+1</sup>':'')+'</b></div>'+
+    '<div class="fl-bot"><span>ICN → '+D.code+' · '+tl()+' 1인</span><span class="price">'+won(f.price)+'</span></div></button>';
+  });
+  app.innerHTML=h;
+  document.getElementById("chg").onclick=function(){go(2)};
+  app.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){S.sort=b.dataset.s;render()}});
+  app.querySelectorAll(".flight").forEach(function(b){b.onclick=function(){
+    var f=list[b.dataset.i],a=alOf(f.al);
+    openModal({em:"🛫",title:a.n+" "+f.dep+" 출발편",body:tl()+" 1인 "+won(f.price)+"에 예약을 진행할까요? 아직 결제 전이에요.",
+      buttons:[{label:"이 항공편 선택",fn:function(){S.fl=f;S.seats=[];go(4)}},{label:"다시 볼게요",ghost:true}]});
+  }});
+}
+
+function np(){return S.n.a+S.n.c+S.n.i}
+function ac(x){return x.k=="ins"?np():S.n.a+S.n.c}
+function paxText(){var n=S.n,s="성인 "+n.a;if(n.c)s+=" · 어린이 "+n.c;if(n.i)s+=" · 유아 "+n.i;return s}
+function paxShort(){return (S.n.c||S.n.i)?"승객 "+np()+"명":"성인 "+S.n.a+"명"}
+function uc(){return Math.round(S.fl.price*.75/1000)*1000}
+function ui(){return Math.round(S.fl.price*.1/1000)*1000}
+var AS=["jeju","tokyo","osaka","fukuoka","sapporo","taipei","hongkong","bangkok","danang","cebu","guam"];
+var RT={ke:"*",oz:"*","7c":AS,lj:AS.concat(["hawaii","bali"]),tw:AS.concat(["sydney"]),jl:["tokyo","osaka","fukuoka","sapporo"],nh:["tokyo","osaka","sapporo"],cx:["hongkong"],sq:["singapore"],tr:["singapore"],br:["taipei"],tg:["bangkok"],vn:["danang"],af:["paris"],ba:["london"],az:["rome"],tk:["istanbul"],ua:["guam","newyork"],ha:["hawaii"],qf:["sydney"]};
+function serves(a){var r=RT[a.id];return r=="*"||r.indexOf(S.to)>-1}
+function tl(){return S.trip=="ow"?"편도":"왕복"}
+var NOINT={"신한카드":[2,3,5,6],"삼성카드":[2,3,4,5,6],"현대카드":[2,3,5],"KB국민카드":[2,3,6,10],"롯데카드":[2,3,5,6],"하나카드":[2,3,6],"우리카드":[2,3,5],"NH농협카드":[2,3,4],"BC카드":[2,3,5,6]};
+function isIntl(){var c=document.getElementById("cd");return c.selectedOptions[0].parentNode.label=="해외 카드"}
+function fillIns(){var sel=document.getElementById("ins"),ni=NOINT[document.getElementById("cd").value]||[],h='<option value="0">일시불</option>';if(!isIntl()&&total()>=50000){for(var m=2;m<=12;m++)h+='<option value="'+m+'">'+m+'개월'+(ni.indexOf(m)>-1?' (무이자)':'')+'</option>'}sel.innerHTML=h;insNote()}
+function insNote(){var t=total(),m=+document.getElementById("ins").value,ni=NOINT[document.getElementById("cd").value]||[],s;if(m){var free=ni.indexOf(m)>-1,mo=free?Math.ceil(t/m):Math.ceil(t*(1+0.15*(m+1)/24)/m);s="예상 월 납부액 "+won(mo)+" × "+m+"개월"+(free?" · 무이자":" · 할부 수수료 포함 (연 15% 가정)")}else if(isIntl())s="해외 브랜드 카드는 일시불만 가능해요.";else if(t<50000)s="5만 원 미만 결제는 일시불만 가능해요.";else s="무이자 혜택은 카드사마다 달라요. 개월 수를 선택해 보세요.";document.getElementById("im").textContent=s}
+function ruleModal(tab){
+var D=DEST[S.to],a=alOf(S.fl.al),fsc=!!(a.bag&&a.meal),sc=S.to=="jeju"?.3:(D.min>450?2:1),bz=S.cls=="비즈니스석"?.5:1,rt=S.trip=="rt",rows;
+function f(x){return won(Math.round(x*sc*bz/1000)*1000)}
+var h='<h2>'+a.n+' '+S.fl.no+'</h2><div class="tabs" style="justify-content:center">'+[["fare","운임 규정"],["refund","취소·환불 규정"]].map(function(t){return'<button type="button" class="chip'+(t[0]==tab?' on':'')+'" data-r="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div><div class="rb">';
+if(tab=="fare"){
+rows=[["운임 구분",S.cls+" · "+(fsc?"일반 운임":"특가 운임")],["여정",(rt?"왕복":"편도")+" · 서울(ICN) → "+D.c+"("+D.code+")"],["위탁 수하물",a.bag?"1개 · "+(a.id=="tw"?"15":"23")+"kg 이내":"미포함 (추가 구매 시 이용)"],["기내 수하물","1개 · 10kg 이내"],["기내식",a.meal?"기본 제공":"별도 구매"],["마일리지",fsc?"탑승 마일의 70% 적립":"적립 불가"],["좌석 지정","1~2열 앞좌석 유료, 그 외 무료"],["어린이·유아","어린이 75%, 유아(만 2세 미만) 10% · 유아는 좌석 미제공"],["유효 기간",rt?"출발일로부터 1년 이내 귀국":"출발일 당일 사용"],["여권",S.to=="jeju"?"국내선 · 신분증 지참":"입국일 기준 유효기간 6개월 이상"]];
+h+='<table class="rt">'+rows.map(function(r){return'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join("")+'</table><ul><li>운임과 규정은 예약 시점 기준이며 변동될 수 있어요.</li><li>유류할증료와 공항세는 발권일 기준으로 부과돼요.</li></ul>';
+}else{
+var L=["출발 61일 전까지","60일 ~ 15일 전","14일 ~ 4일 전","3일 전 ~ 출발 전"],B=fsc?[[30000,20000],[50000,40000],[80000,60000],[110000,90000]]:[[20000,20000],[40000,40000],[60000,60000],[90000,90000]];
+h+='<table class="rt"><tr><th>취소 시점</th><th>취소 수수료</th><th>변경 수수료</th></tr>'+B.map(function(r,i){return'<tr><td>'+L[i]+'</td><td>'+f(r[0])+'</td><td>'+f(r[1])+'</td></tr>'}).join("")+'<tr><td>출발 후 (미탑승)</td><td>'+(fsc?"운임의 50% 공제":"환불 불가")+'</td><td>변경 불가</td></tr></table><ul><li>수수료는 1인 기준이며, 어린이는 동일하게 적용되고 유아는 면제돼요.</li>'+(bz<1?'<li>비즈니스석은 위 수수료의 50%가 적용돼요.</li>':'')+'<li>유류할증료와 공항세는 미사용 시 전액 환불돼요.</li><li>결제 후 24시간 이내 취소하면 수수료가 면제돼요. 단, 출발 7일 이내 예약은 제외예요.</li><li>환불은 결제하신 카드의 승인 취소로 처리되며 영업일 기준 3~7일 걸릴 수 있어요.</li></ul>';
+}
+h+='<p class="legend" style="margin:12px 0 0">※ 체험용 페이지의 가상 규정이며 실제 항공사 규정과 달라요.</p></div><button class="btn" id="rc">확인했어요</button>';
+modal.innerHTML=h;ov.dataset.lock="";ov.classList.add("on");
+modal.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){ruleModal(b.dataset.r)}});
+document.getElementById("rc").onclick=closeModal}
+function tm(){return S.trip=="ow"?.5:1}
+function fare(){var D=DEST[S.to],n=S.n;return S.fl.price*n.a+uc()*n.c+ui()*n.i+(n.a+n.c)*(D.fuel+D.tax)*tm()}
+function fareLines(){var n=S.n,o='<div class="ln"><span>성인 운임 ('+n.a+'명)</span><span>'+won(S.fl.price*n.a)+'</span></div>';if(n.c)o+='<div class="ln"><span>어린이 운임 ('+n.c+'명)</span><span>'+won(uc()*n.c)+'</span></div>';if(n.i)o+='<div class="ln"><span>유아 운임 ('+n.i+'명, 보호자 동반)</span><span>'+won(ui()*n.i)+'</span></div>';return o}
+function updSeat(){document.getElementById("cs").innerHTML='선택한 좌석 ('+S.seats.length+'/'+(S.n.a+S.n.c)+'): <b>'+(S.seats.join(", ")||"없음")+'</b>'}
+function paxModal(){
+var T=[["a","성인","만 12세 이상"],["c","어린이","만 2~11세"],["i","유아","만 2세 미만 · 보호자와 동반 착석"]],t={a:S.n.a,c:S.n.c,i:S.n.i};
+function draw(fk,fd,msg){
+var h='<h2>인원 선택</h2><p>최대 9명까지 선택할 수 있어요.</p>';
+T.forEach(function(r){h+='<div class="pr"><div><b>'+r[1]+'</b><small>'+r[2]+'</small></div><div class="st"><button type="button" data-k="'+r[0]+'" data-d="-1" aria-label="'+r[1]+' 줄이기">−</button><span>'+t[r[0]]+'</span><button type="button" data-k="'+r[0]+'" data-d="1" aria-label="'+r[1]+' 늘리기">+</button></div></div>'});
+h+='<div class="note" style="margin-top:12px">'+(msg||"유아는 성인 1명당 1명까지 동반할 수 있어요.")+'</div><button class="btn" id="ok">확인</button>';
+modal.innerHTML=h;ov.dataset.lock="1";ov.classList.add("on");
+modal.querySelectorAll(".st button").forEach(function(b){b.onclick=function(){
+var k=b.dataset.k,d=+b.dataset.d,nv=t[k]+d,tot=t.a+t.c+t.i+d,m="";
+if(nv<(k=="a"?1:0))m="성인은 최소 1명이 필요해요.";
+else if(tot>9)m="최대 9명까지 선택할 수 있어요.";
+else if(k=="i"&&nv>t.a)m="유아는 성인 1명당 1명까지 동반할 수 있어요.";
+else if(k=="a"&&nv<t.i)m="유아 수만큼 성인이 필요해요.";
+if(!m)t[k]=nv;draw(k,d,m)}});
+var f=fk?modal.querySelector('[data-k="'+fk+'"][data-d="'+fd+'"]'):modal.querySelector("#ok");if(f)f.focus();
+document.getElementById("ok").onclick=function(){S.n={a:t.a,c:t.c,i:t.i};closeModal();var pb=document.getElementById("p");if(pb)pb.textContent=paxShort()}}
+draw()}
+function addons(){
+  var a=alOf(S.fl.al),o=[];
+  if(!a.bag)o.push({k:"bag",n:"위탁 수하물 23kg",p:35000});
+  if(!a.meal)o.push({k:"meal",n:"기내식 사전 주문",p:12000});
+  o.push({k:"ins",n:"해외여행자보험",p:9900});
+  return o;
+}
+function seatFee(){return S.seats.filter(function(s){return parseInt(s)<=2}).length*15000}
+function total(){var t=fare()+seatFee();addons().forEach(function(x){if(S.ad[x.k])t+=x.p*ac(x)});return t}
+
+function sInfo(){
+  var a=alOf(S.fl.al);
+  var h='<h1>탑승자 정보</h1><p class="sub">여권에 적힌 영문 이름과 똑같이 입력해 주세요. 여럿이 함께 간다면 대표 탑승자 한 분의 정보만 입력하면 돼요.</p><div class="card">'+
+  '<div class="row"><div><label for="ln">영문 성</label><input type="text" id="ln" placeholder="JEON" value="'+esc(S.p.last)+'" autocomplete="off"></div>'+
+  '<div><label for="fn">영문 이름</label><input type="text" id="fn" placeholder="ZOEY" value="'+esc(S.p.first)+'" autocomplete="off"></div></div>'+
+  '<div class="row"><div><label for="bd">생년월일 (8자리)</label><input type="text" id="bd" inputmode="numeric" maxlength="8" placeholder="19950101" value="'+esc(S.p.birth)+'"></div>'+
+  '<div><label for="em">이메일</label><input type="email" id="em" placeholder="you@example.com" value="'+esc(S.p.email)+'"></div></div></div>'+
+  '<div class="card"><h3>추가 서비스</h3>';
+  addons().forEach(function(x){h+='<label class="opt"><input type="checkbox" data-k="'+x.k+'"'+(S.ad[x.k]?' checked':'')+'><span>'+x.n+'<small>'+(x.k=="ins"?"여행 중 의료비·휴대품 보장":"1인 기준")+'</small></span><span class="pp">+'+won(x.p)+'</span></label>'});
+  if(a.bag)h+='<div class="opt"><span>위탁 수하물<small>운임에 이미 포함돼 있어요</small></span><span class="pp">포함</span></div>';
+  h+='</div><button class="btn" id="nx">좌석 선택하기</button><button class="btn ghost" id="back">항공편 다시 선택</button>';
+  app.innerHTML=h;back(3);
+  app.querySelectorAll("[data-k]").forEach(function(c){c.onchange=function(){S.ad[c.dataset.k]=c.checked?1:0}});
+  document.getElementById("nx").onclick=function(){
+    var l=document.getElementById("ln").value.trim().toUpperCase(),f=document.getElementById("fn").value.trim().toUpperCase(),b=document.getElementById("bd").value.trim(),e=document.getElementById("em").value.trim(),re=/^[A-Z ]+$/;
+    S.p={last:l,first:f,birth:b,email:e};
+    var err=!re.test(l)||!re.test(f)?"영문 성과 이름을 알파벳으로 입력해 주세요.":!/^\d{8}$/.test(b)?"생년월일은 숫자 8자리로 입력해 주세요.":!/^\S+@\S+\.\S+$/.test(e)?"이메일 주소를 확인해 주세요. 예약 확정서가 이곳으로 전송돼요.":"";
+    if(err){openModal({em:"✍️",title:"입력 내용을 확인해 주세요",body:err,buttons:[{label:"확인"}]});return}
+    go(5);
+  };
+}
+
+var TAKEN=["1B","2C","2D","3A","4E","4F","5B","6A","6C","7D"];
+function sSeat(){
+  var h='<h1>좌석을 골라보세요</h1><p class="sub">탑승 인원 수만큼 좌석을 선택해 주세요. 유아는 보호자와 함께 착석합니다.</p><div class="card"><div class="lg"><span><i></i>선택 가능</span><span><i class="pre"></i>앞좌석 +15,000원</span><span><i class="tk"></i>예약 불가</span><span><i class="sl"></i>내가 선택한 좌석</span></div><div class="seats">';
+  for(var r=1;r<=8;r++)["A","B","C","","D","E","F"].forEach(function(c){
+    if(!c){h+='<span></span>';return}
+    var id=r+c,tk=TAKEN.indexOf(id)>-1;
+    h+='<button class="seat'+(tk?' taken':'')+(r<=2?' pre':'')+(S.seats.indexOf(id)>-1?' sel':'')+'" data-id="'+id+'"'+(tk?' disabled':'')+'>'+id+'</button>';
+  });
+  h+='</div><div class="legend" id="cs">선택한 좌석 ('+S.seats.length+'/'+(S.n.a+S.n.c)+'): <b>'+(S.seats.join(", ")||"없음")+'</b></div></div>'+
+  '<button class="btn" id="nx">결제 단계로</button><button class="btn ghost" id="back">이전</button>';
+  app.innerHTML=h;back(4);
+  app.querySelectorAll(".seat:not(.taken)").forEach(function(b){b.onclick=function(){
+    var id=b.dataset.id,k=S.seats.indexOf(id),mx=S.n.a+S.n.c;if(k>-1){S.seats.splice(k,1);b.classList.remove("sel")}else{if(mx==1){S.seats=[];app.querySelectorAll(".seat").forEach(function(x){x.classList.remove("sel")})}if(S.seats.length>=mx){openModal({em:"💺",title:"좌석이 다 찼어요",body:"인원수만큼만 고를 수 있어요. 다른 좌석을 해제하고 골라 주세요.",buttons:[{label:"확인"}]});return}S.seats.push(id);b.classList.add("sel")}updSeat();
+    
+  }});
+  document.getElementById("nx").onclick=function(){
+    if(S.seats.length<S.n.a+S.n.c){openModal({em:"💺",title:"좌석을 더 골라 주세요",body:"탑승하는 분마다 좌석이 필요해요. ("+S.seats.length+"/"+(S.n.a+S.n.c)+")",buttons:[{label:"확인"}]});return}
+    go(6);
+  };
+}
+
+function sPay(){
+  var D=DEST[S.to],a=alOf(S.fl.al);
+  var h='<h1>결제하기</h1><p class="sub">'+a.n+' '+S.fl.no+' · 서울 → '+D.c+'</p>'+
+  '<div class="card"><h3>결제 금액</h3>'+fareLines()+
+  '<div class="ln"><span>유류할증료</span><span>'+won(D.fuel*tm()*(S.n.a+S.n.c))+'</span></div><div class="ln"><span>공항세·수수료</span><span>'+won(D.tax*tm()*(S.n.a+S.n.c))+'</span></div>';
+  addons().forEach(function(x){if(S.ad[x.k])h+='<div class="ln"><span>'+x.n+'</span><span>'+won(x.p*ac(x))+'</span></div>'});
+  if(seatFee())h+='<div class="ln"><span>앞좌석 ('+S.seats.filter(function(s){return parseInt(s)<=2}).join(", ")+')</span><span>'+won(seatFee())+'</span></div>';
+  h+='<div class="ln t"><span>총 결제 금액</span><span>'+won(total())+'</span></div></div>'+
+  '<div class="card"><h3>결제 수단</h3><div class="full"><label for="cd">카드사</label><select id="cd"><optgroup label="국내 카드"><option>신한카드</option><option>삼성카드</option><option>현대카드</option><option>KB국민카드</option><option>롯데카드</option><option>하나카드</option><option>우리카드</option><option>NH농협카드</option><option>BC카드</option></optgroup><optgroup label="해외 카드"><option>Visa</option><option>Mastercard</option><option>American Express</option><option>JCB</option><option>UnionPay</option></optgroup></select><div class="legend" id="cn" style="margin-top:6px"></div></div>'+
+  ''+''+''+
+  '<div class="full" style="margin-top:12px"><label for="ins">할부</label><select id="ins"></select><div class="legend" id="im" style="margin-top:6px"></div></div>'+
+  '<div class="note">체험용 페이지라 실제 카드 정보는 받지 않아요. 운임과 항공편은 모두 가상이고 어떤 금액도 청구되지 않습니다.</div>'+
+  '<label class="opt"><input type="checkbox" id="ag"><span>[필수] <a href="#" class="lk" data-r="fare">운임 규정</a> 및 <a href="#" class="lk" data-r="refund">취소·환불 규정</a>에 동의합니다<small>규정을 눌러 내용을 확인해 보세요</small></span></label></div>'+
+  '<button class="btn" id="pay">'+won(total())+' 결제하기</button><button class="btn ghost" id="back">이전</button>';
+  app.innerHTML=h;back(5);var cd=document.getElementById("cd");fillIns();document.getElementById("ins").onchange=insNote;app.querySelectorAll(".lk").forEach(function(l){l.onclick=function(e){e.preventDefault();ruleModal(l.dataset.r)}});cd.onchange=function(){fillIns();document.getElementById("cn").textContent=cd.selectedOptions[0].parentNode.label=="해외 카드"?"실제로는 해외 브랜드 카드에 해외결제 수수료가 붙을 수 있어요.":""};
+  document.getElementById("pay").onclick=function(){
+    if(!document.getElementById("ag").checked){openModal({em:"📋",title:"약관에 동의해 주세요",body:"운임 규정 동의는 필수예요.",buttons:[{label:"확인"}]});return}
+    openModal({em:"💳",spin:true,title:"결제를 요청하고 있어요",body:"카드사에 연결 중…"});
+    setTimeout(function(){closeModal();auth()},1500);
+  };
+}
+function auth(){
+  openModal({em:"🔐",input:true,title:"본인 인증",body:"카드 비밀번호 앞 4자리를 입력해 주세요. 체험용이라 아무 숫자 4개면 돼요.",
+    buttons:[{label:"인증하기",fn:function(v){
+      if(!/^\d{4}$/.test(v)){openModal({em:"⚠️",title:"4자리 숫자를 입력해 주세요",body:"숫자 4개로 다시 시도해 주세요.",buttons:[{label:"다시 입력",fn:auth}]});return}
+      openModal({em:"✅",spin:true,title:"결제 승인 중",body:"항공권을 발급하고 있어요."});
+      setTimeout(function(){
+        var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",p="";for(var i=0;i<6;i++)p+=c[Math.random()*c.length|0];
+        S.pnr=p;S.ck=[];closeModal();go(7);
+      },1800);
+    }},{label:"취소",ghost:true}]});
+}
+
+function sDone(){
+  var D=DEST[S.to],a=alOf(S.fl.al),f=S.fl;
+  var days=Math.max(0,Math.ceil((new Date(S.date)-new Date())/864e5));
+  var items=S.to=="jeju"?["신분증 챙기기","렌터카·숙소 예약 확인","가고 싶은 맛집 저장","날씨 확인하고 옷 고르기","캐리어 싸기"]:["여권 유효기간 확인 (6개월 이상)","환전하고 해외결제 카드 준비","유심 또는 eSIM 신청","숙소 예약 확인","여행 일정 짜기","캐리어 싸기"];
+  var h='<h1>예약이 확정됐어요 '+D.em+'</h1><p class="sub">예약번호 <b>'+S.pnr+'</b> · 확정서가 '+esc(S.p.email)+'로 발송됐어요.</p>'+
+  '<div class="card dday"><div class="legend">'+D.c+'까지</div><b>D-'+days+'</b><div class="legend">'+S.date+' 출발</div></div>'+
+  '<div class="ticket"><div class="t-head"><span>'+a.n+' 탑승권</span><span>'+f.no+'</span></div>'+
+  '<div class="t-body"><div class="t-route"><div>ICN<small>서울</small></div><div>→</div><div>'+D.code+'<small>'+D.c+'</small></div></div>'+
+  '<div class="t-grid"><div><small>탑승자</small><b>'+esc(S.p.last+"/"+S.p.first)+'</b></div><div><small>좌석</small><b>'+S.seats.join(", ")+'</b></div><div><small>게이트</small><b>'+(12+S.seats[0].charCodeAt(0)%9)+'</b></div>'+
+  '<div><small>날짜</small><b>'+S.date.slice(5).replace("-","/")+'</b></div><div><small>출발</small><b>'+f.dep+'</b></div><div><small>도착</small><b>'+f.arr+'</b></div></div></div>'+
+  '<div class="perf"></div><div class="t-foot">기분 전환용 체험 티켓이에요. 실제 탑승은 불가합니다.<div class="bars"></div></div></div>'+
+  '<div class="card" style="margin-top:14px"><h3>여행 준비 체크리스트 <span id="cp" class="legend"></span></h3>';
+  items.forEach(function(t,i){h+='<label class="opt"><input type="checkbox" data-c="'+i+'"><span>'+t+'</span></label>'});
+  h+='</div><div class="note">'+D.tip+'</div><button class="btn" id="board">탑승하기</button><button class="btn ghost" id="again">다른 여행 예약하기</button>';
+  app.innerHTML=h;
+  function upd(){document.getElementById("cp").textContent="("+S.ck.length+"/"+items.length+")"}upd();
+  app.querySelectorAll("[data-c]").forEach(function(c){c.onchange=function(){
+    var i=+c.dataset.c,k=S.ck.indexOf(i);if(c.checked&&k<0)S.ck.push(i);if(!c.checked&&k>-1)S.ck.splice(k,1);upd();
+    if(S.ck.length==items.length)openModal({em:"🎒",title:"준비 완료!",body:"이제 짐도 마음도 다 쌌어요. "+D.c+"에서 만나요.",buttons:[{label:"좋아요"}]});
+  }});
+  document.getElementById("board").onclick=function(){
+    openModal({em:D.em,title:D.c+"에 도착했어요!",body:"지금 어깨 한 번 돌리고 물 한 잔 마셔요. 여행은 이렇게 시작되는 거니까요.",
+      buttons:[{label:"좋아요, 다시 일하러 갈게요"},{label:"다른 곳도 가볼래요",ghost:true,fn:function(){S.al=null;S.fl=null;S.seat=null;S.ad={bag:0,meal:0,ins:0};go(1)}}]});
+  };
+  document.getElementById("again").onclick=function(){S.al=null;S.fl=null;S.seat=null;S.ad={bag:0,meal:0,ins:0};go(1)};
+}
+ov.addEventListener("click",function(e){if(e.target===ov&&!ov.dataset.lock)closeModal()});
+render();
+</script>
+</body>
+</html>
