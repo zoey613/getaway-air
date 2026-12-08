@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta property="og:title" content="GETAWAY AIR — 기분 전환을 위한 항공권 예약 시뮬레이션">
-    <meta property="og:description" content="오늘은 어디로 떠나볼까요? 설렘 가득한 여행을 준비해보세요.">
-    <meta property="og:image" content="https://zoey613.github.io/getaway-air/preview.png">
-    <meta property="og:url" content="https://zoey613.github.io/getaway-air/">
-    <meta property="og:type" content="website">
-    <meta charset="utf-8">
+      <meta property="og:title" content="GETAWAY AIR — 기분 전환을 위한 항공권 예약 시뮬레이션">
+      <meta property="og:description" content="오늘은 어디로 떠나볼까요? 설렘 가득한 여행을 준비해보세요.">
+      <meta property="og:image" content="https://zoey613.github.io/getaway-air/preview.png">
+      <meta property="og:url" content="https://zoey613.github.io/getaway-air/">
+      <meta property="og:type" content="website">
+      <meta charset="utf-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GETAWAY AIR – 기분만 떠나는 항공권 예약</title>
@@ -154,6 +154,14 @@ input[type=text].cbi{padding-right:40px;background-image:linear-gradient(45deg,t
 .lg i.ex{background:color-mix(in srgb,#16a34a 28%,var(--surface))}
 .lg i.tk{background:transparent;border:1.5px solid var(--line)}
 .lg i.sl{background:var(--accent)}
+@media (max-width:560px){
+.al{display:grid;grid-template-columns:1fr auto;grid-template-areas:"wm pr" "inf inf";gap:10px 12px;align-items:center}
+.al>.wm,.al>.logo-c{grid-area:wm;justify-self:start}
+.al>.wm{width:auto;min-height:34px;padding:4px 12px}
+.al>.al-p{grid-area:pr}
+.al>.al-i{grid-area:inf}
+.al-i b{font-size:16px}
+}
 </style>
 </head>
 <body>
